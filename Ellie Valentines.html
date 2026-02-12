@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will u be my balentine hehehe</title>
+
+  <style>
+    @font-face {
+      font-family: "MFHeartStuff";
+      src: url("MfHeartStuff-nRA14.ttf") format("truetype");
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background-color: lightpink;
+      font-family: Arial, sans-serif;
+    }
+
+    .collage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .collage img {
+      position: absolute;
+      object-fit: cover;
+      border-radius: 6px;
+      filter: brightness(0.95);
+    }
+
+    /* IMAGE POSITIONS */
+    .img1{width:220px;top:2%;left:1%;transform:rotate(-8deg);}
+    .img2{width:260px;top:2%;right:0%;transform:rotate(6deg);}
+    .img3{width:270px;bottom:30%;left:1%;transform:rotate(10deg);}
+    .img4{width:270px;bottom:0%;right:0%;}
+    .img5{width:230px;top:65%;left:1%;}
+    .img6{width:210px;top:50%;right:12%;transform:rotate(-14deg);}
+    .img7{width:190px;top:0%;left:17%;transform:rotate(-2deg);}
+    .img8{width:230px;top:52%;right:55%;}
+    .img9{width:170px;bottom:35%;left:26%;transform:rotate(20deg);}
+    .img10{width:210px;bottom:3%;left:14%;transform:rotate(-13deg);}
+    .img11{width:290px;top:0%;left:31%;}
+    .img12{width:210px;top:40%;right:-2%;transform:rotate(7deg);}
+    .img13{width:260px;bottom:49%;left:62%;transform:rotate(7deg);}
+    .img14{width:300px;top:65%;left:45%;}
+    .img15{width:210px;bottom:60%;right:35%;}
+    .img16{width:260px;top:46%;right:20%;transform:rotate(-7deg);}
+
+    /* CENTER BOX */
+    .center-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 360px;
+      height: 230px;
+      transform: translate(-50%, -50%);
+      background-color: #f7b6c8;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .center-box h1 {
+      margin: 0;
+      font-size: 28px;
+      color: #e75480;
+      font-family: "MFHeartStuff", cursive;
+      text-align: center;
+    }
+
+    .bear { width: 50px; }
+    .BrownBear { width: 150px; }
+
+    .fade-out {
+      animation: fadeOut 0.6s ease forwards;
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    .buttons {
+      position: relative;
+      width: 100%;
+      height: 60px;
+    }
+
+    /* FIXED BUTTON STYLE */
+    button {
+      position: absolute;
+      padding: 10px 22px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #ffd1dc;
+      font-family: "MFHeartStuff", cursive;
+      text-decoration: none;
+    }
+
+    button:focus {
+      outline: none;
+    }
+
+    .yes { 
+      left: 70px; 
+      background-color: #4caf50; 
+    }
+
+    .no { 
+      right: 70px; 
+      background-color: #e53935; 
+    }
+
+    .no.meet-and-exit {
+      animation: noSmoothExit 4s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+    }
+
+    .yes.jump-right {
+      animation: yesJumpRight 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    .yes.move-center {
+      animation: yesToCenter 2.5s ease-in-out forwards;
+    }
+
+    @keyframes noSmoothExit {
+      from { transform: translateX(0); }
+      to { transform: translateX(-360px); }
+    }
+
+    @keyframes yesJumpRight {
+      0% { transform: translate(0,0); }
+      40% { transform: translate(65px,-100px); }
+      100% { transform: translate(130px,0); }
+    }
+
+    @keyframes yesToCenter {
+      from { transform: translate(130px,0); }
+      to { left: 50%; transform: translate(-50%,0) scale(1.3); }
+    }
+
+    .arrow {
+      position: absolute;
+      width: 250px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .arrow3 { width: 180px; }
+
+    .arrow.show {
+      animation: arrowAppear 0.8s ease-out forwards,
+                 arrowPulse 1.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes arrowAppear {
+      0% { opacity: 0; transform: scale(0.5); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes arrowPulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.15); }
+    }
+
+    .arrow1 { top: 43%; left: 55%; transform: rotate(40deg); }
+    .arrow2 { top: 43%; right: 55%; transform: rotate(45deg) scaleX(-1); }
+    .arrow3 { top: 62%; left: 43%; transform: rotate(-135deg); }
+
+    .BrownBear{ top: 45%; right: 70%;}
+    .bear{top: 30%; left: 70%;}
+  </style>
+</head>
+
+<body>
+  <div class="collage">
+
+    <!-- IMAGES -->
+    <img src="Ellie1.jpg" class="img1">
+    <img src="Ellie2.jpg" class="img2">
+    <img src="Ellie3.jpg" class="img3">
+    <img src="Ellie4.jfif" class="img4">
+    <img src="Ellie5.jfif" class="img5">
+    <img src="Ellie5.png" class="img6">
+    <img src="Ellie6.jpg" class="img7">
+    <img src="Ellie7.jpg" class="img8">
+    <img src="Ellie13.jpg" class="img12">
+    <img src="Ellie8.jpg" class="img9">
+    <img src="Ellie9.jpg" class="img10">
+    <img src="Ellie10.jpg" class="img11">
+    <img src="Ellie14.jpg" class="img13">
+    <img src="Ellie15.jpg" class="img14">
+    <img src="Ellie16.jpg" class="img15">
+    <img src="EllieRawr.jpg" class="img16">
+
+    <div class="center-box">
+      <h1>
+        Will you be my<br>Valentine?<br>
+        <img src="Bear.gif" class="bear" id="bearGif">
+        <img src="BrownBear.png" class="BrownBear" id="brownBear">
+      </h1>
+
+      <div class="buttons">
+        <button class="yes" id="yesBtn">Yes</button>
+        <button class="no" id="noBtn">No</button>
+      </div>
+    </div>
+
+    <img src="Nigger.png" class="arrow arrow1" id="arrow1">
+    <img src="Niggerleft.png" class="arrow arrow2" id="arrow2">
+    <img src="Niggerup.png" class="arrow arrow3" id="arrow3">
+    
+  </div>
+
+  <script>
+    const bear = document.getElementById("bearGif");
+    const brownBear = document.getElementById("brownBear");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    setInterval(() => {
+      const src = bear.src;
+      bear.src = "";
+      bear.src = src;
+    }, 2000);
+
+    /* YES BUTTON REDIRECT */
+    yesBtn.addEventListener("click", () => {
+      window.location.href = "SHESAIDYES.html";
+    });
+
+    noBtn.addEventListener("click", () => {
+
+      bear.classList.add("fade-out");
+      brownBear.classList.add("fade-out");
+
+      noBtn.classList.add("meet-and-exit");
+      yesBtn.classList.add("jump-right");
+
+      setTimeout(() => {
+        yesBtn.classList.remove("jump-right");
+        yesBtn.classList.add("move-center");
+      }, 3700);
+
+      setTimeout(() => {
+        document.getElementById("arrow1").classList.add("show");
+        setTimeout(() => document.getElementById("arrow2").classList.add("show"), 150);
+        setTimeout(() => document.getElementById("arrow3").classList.add("show"), 300);
+      }, 6200);
+    });
+  </script>
+
+</body>
+</html>

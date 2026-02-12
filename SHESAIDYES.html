@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YAYYYYYYYYYYYYYYYYY</title>
+
+<link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css" />
+
+<style>
+@font-face {
+  font-family: "MFHeartStuff";
+  src: url("MfHeartStuff-nRA14.ttf") format("truetype");
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background: lightpink;
+  font-family:"MFHeartStuff", cursive;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+/* FADE ANIMATIONS */
+
+.fade-out-screen{
+  animation:fadeOutScreen 0.6s ease forwards;
+}
+
+.fade-in-screen{
+  animation:fadeInScreen 0.6s ease forwards;
+}
+
+@keyframes fadeOutScreen{
+  to{ opacity:0; transform:scale(0.98); }
+}
+
+@keyframes fadeInScreen{
+  from{ opacity:0; transform:scale(1.02); }
+  to{ opacity:1; transform:scale(1); }
+}
+
+/* INTRO */
+
+#intro-screen{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  background:lightpink;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+#intro-text{
+  font-size:4.5rem;
+  color:white;
+  opacity:0;
+  transition:all 1s ease;
+}
+
+.show{ opacity:1 !important; }
+.fade-out{ opacity:0 !important; }
+
+/* ORIGINAL SLIDER (RESTORED EXACTLY) */
+
+#tranding{
+  width:100%;
+  max-width:70rem;
+  text-align:center;
+  opacity:0;
+  transition:opacity 1.2s ease;
+}
+
+.show-slider{ opacity:1 !important; }
+
+.section-heading{
+  font-size:2rem;
+  color:white;
+  margin-bottom:1rem;
+}
+
+.tranding-slider{ height:26rem; }
+
+.tranding-slide{
+  width:18rem;
+  height:22rem;
+  border-radius:1.5rem;
+  overflow:hidden;
+  cursor:pointer;
+  position:relative;
+}
+
+.tranding-slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.slide-label{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  font-size:2rem;
+  color:white;
+  opacity:0;
+  transition:0.4s;
+}
+
+.tranding-slide::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:40%;
+  background:linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+  opacity:0;
+  transition:0.4s;
+}
+
+.swiper-slide-active .slide-label{ opacity:1; }
+.swiper-slide-active::after{ opacity:1; }
+
+.slider-arrow{
+  background:white;
+  width:2.5rem;
+  height:2.5rem;
+  border-radius:50%;
+}
+
+.swiper-pagination-bullet-active{
+  background:white !important;
+}
+
+/* ACTIVITY SCREEN */
+
+#activity-screen{
+  position:absolute;
+  width:100%;
+  height:100vh;
+  background:lightpink;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  padding-top:4rem;
+}
+
+#activity-screen h1{
+  color:white;
+  margin-bottom:2rem;
+}
+
+.activities{
+  width:80%;
+  max-width:600px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1rem;
+}
+
+.activity-box{
+  padding:1rem;
+  background:white;
+  border-radius:1rem;
+  text-align:center;
+  cursor:pointer;
+}
+
+.activity-box.selected{
+  background:#ffd6e7;
+}
+
+button{
+  margin-top:2rem;
+  padding:0.8rem 2rem;
+  border:none;
+  border-radius:2rem;
+  background:white;
+  font-family:"MFHeartStuff", cursive;
+  cursor:pointer;
+}
+
+/* CALENDAR SCREEN */
+
+#calendar-screen{
+  position:absolute;
+  width:100%;
+  height:100vh;
+  background:lightpink;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+#calendar-screen h1{
+  color:white;
+  margin-bottom:2rem;
+}
+
+input[type="date"]{
+  padding:1rem;
+  font-size:1.2rem;
+  border-radius:1rem;
+  border:none;
+  font-family:"MFHeartStuff", cursive;
+}
+
+/* FINAL SCREEN */
+
+#final-screen{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  background:lightpink;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:2rem;
+  color:white;
+  font-size:3rem;
+  opacity:0;
+  text-align:center;
+}
+
+/* FLOATING HEARTS */
+
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+  opacity:0.8;
+  pointer-events:none;
+  z-index:999;
+}
+
+@keyframes floatUp{
+  0%{ transform:translateY(0) scale(1); opacity:1; }
+  100%{ transform:translateY(-110vh) scale(1.5); opacity:0; }
+}
+
+/* CONFETTI */
+
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  top:-10px;
+  animation:confettiFall 4s linear forwards;
+  pointer-events:none;
+  z-index:999;
+}
+
+@keyframes confettiFall{
+  to{
+    transform:translateY(110vh) rotate(720deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro-screen">
+  <h1 id="intro-text">YAYYYY</h1>
+</div>
+
+<section id="tranding">
+  <h1 class="section-heading">Where you wanna go on our date :))</h1>
+  <div class="swiper tranding-slider">
+    <div class="swiper-wrapper">
+
+      <div class="swiper-slide tranding-slide">
+        <img src="Ayala.jpg">
+        <div class="slide-label">AYALA</div>
+      </div>
+
+      <div class="swiper-slide tranding-slide">
+        <img src="Jmall.jpg">
+        <div class="slide-label">JMALL</div>
+      </div>
+
+      <div class="swiper-slide tranding-slide">
+        <img src="Seaside.jpg">
+        <div class="slide-label">SEASIDE</div>
+      </div>
+
+      <div class="swiper-slide tranding-slide">
+        <img src="ITpark.jpg">
+        <div class="slide-label">IT PARK</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div id="activity-screen">
+  <h1>watchu wanna do on our date :)</h1>
+  <div class="activities">
+    <div class="activity-box">Coffee date</div>
+    <div class="activity-box">Pixels ;)</div>
+    <div class="activity-box">Arcade</div>
+    <div class="activity-box">Eat out</div>
+    <div class="activity-box">Karaoke</div>
+    <div class="activity-box">Bowling / Ice skating</div>
+    <div class="activity-box">Photobooth</div>
+    <div class="activity-box">Picnic</div>
+  </div>
+  <button id="activity-enter">Enter</button>
+</div>
+
+<div id="calendar-screen">
+  <h1>When man ur free gwapa :))</h1>
+  <input type="date" id="date-picker">
+  <button id="calendar-enter">Enter</button>
+</div>
+
+<script src="https://unpkg.com/swiper@8/swiper-bundle.min.js"></script>
+
+<script>
+let selectedPlace="";
+let selectedActivities=[];
+
+/* INTRO FLOW */
+const introText=document.getElementById("intro-text");
+const introScreen=document.getElementById("intro-screen");
+const sliderSection=document.getElementById("tranding");
+const activityScreen=document.getElementById("activity-screen");
+const calendarScreen=document.getElementById("calendar-screen");
+
+setTimeout(()=>introText.classList.add("show"),200);
+setTimeout(()=>introText.classList.add("fade-out"),2000);
+
+setTimeout(()=>{
+  introText.innerHTML="Where you wanna go on our date :))";
+  introText.classList.remove("fade-out");
+  introText.classList.add("show");
+},3200);
+
+setTimeout(()=>introText.classList.add("fade-out"),5200);
+
+setTimeout(()=>{
+  introScreen.style.display="none";
+  sliderSection.classList.add("show-slider");
+},6500);
+
+/* SWIPER ORIGINAL SETTINGS */
+new Swiper('.tranding-slider', {
+  effect:'coverflow',
+  grabCursor:true,
+  centeredSlides:true,
+  loop:true,
+  slidesPerView:'auto',
+  coverflowEffect:{ rotate:0, stretch:0, depth:100, modifier:2.5 }
+});
+
+/* SELECT PLACE */
+document.querySelectorAll(".tranding-slide").forEach(slide=>{
+  slide.addEventListener("click", ()=>{
+    selectedPlace = slide.querySelector(".slide-label").innerText;
+    sliderSection.classList.add("fade-out-screen");
+    setTimeout(()=>{
+      sliderSection.style.display="none";
+      activityScreen.style.display="flex";
+      activityScreen.classList.add("fade-in-screen");
+    },600);
+  });
+});
+
+/* SELECT ACTIVITIES */
+document.querySelectorAll(".activity-box").forEach(box=>{
+  box.addEventListener("click",()=>box.classList.toggle("selected"));
+});
+
+document.getElementById("activity-enter").addEventListener("click",()=>{
+  selectedActivities=[];
+  document.querySelectorAll(".activity-box.selected").forEach(box=>{
+    selectedActivities.push(box.innerText);
+  });
+
+  activityScreen.classList.add("fade-out-screen");
+  setTimeout(()=>{
+    activityScreen.style.display="none";
+    calendarScreen.style.display="flex";
+    calendarScreen.classList.add("fade-in-screen");
+  },600);
+});
+
+/* DATE FORMAT */
+function formatDate(dateString){
+  const date=new Date(dateString);
+  return date.toLocaleDateString('en-US',{month:'long',day:'numeric'});
+}
+
+/* HEARTS */
+function createHearts(){
+  setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*20)+"px";
+    heart.style.animationDuration=(4+Math.random()*3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  },300);
+}
+
+/* CONFETTI */
+function launchConfetti(){
+  for(let i=0;i<150;i++){
+    const conf=document.createElement("div");
+    conf.className="confetti";
+    conf.style.left=Math.random()*100+"vw";
+    conf.style.background=`hsl(${Math.random()*360},100%,70%)`;
+    conf.style.animationDuration=(3+Math.random()*2)+"s";
+    document.body.appendChild(conf);
+    setTimeout(()=>conf.remove(),5000);
+  }
+}
+
+/* FINAL STORY */
+document.getElementById("calendar-enter").addEventListener("click",()=>{
+  const dateValue=document.getElementById("date-picker").value;
+  if(!dateValue) return;
+
+  const formattedDate=formatDate(dateValue);
+  const activitiesText=selectedActivities.join(", ");
+
+  calendarScreen.classList.add("fade-out-screen");
+
+  setTimeout(()=>{
+    document.body.innerHTML=`<div id="final-screen"></div>`;
+    const final=document.getElementById("final-screen");
+
+    const messages=[
+      "YAYYYYY",
+      "sooooo we are going tooooooo",
+      selectedPlace+"!!",
+      "and we are gonna goooooooo",
+      activitiesText,
+      "ON!!!",
+      formattedDate+" hehehehe",
+      "I love you soooooo much my ellieee and im happy your my valentine this year too :))",
+      "I LOVE U SOOOOOOOOOOO MUCHHH ALWAYS AND FOREVERRR ❤️"
+    ];
+
+    let i=0;
+
+    function showNext(){
+      if(i>=messages.length) return;
+
+      final.classList.remove("fade-in-screen");
+      final.classList.add("fade-out-screen");
+
+      setTimeout(()=>{
+        final.classList.remove("fade-out-screen");
+        final.innerText=messages[i];
+
+        if(messages[i].length>100) final.style.fontSize="1.8rem";
+        else if(messages[i].length>70) final.style.fontSize="2.3rem";
+        else final.style.fontSize="3rem";
+
+        final.classList.add("fade-in-screen");
+
+        if(i===messages.length-1){
+          createHearts();
+          launchConfetti();
+        }
+
+        let readTime=2500;
+        if(messages[i].length>70) readTime=5000;
+        if(messages[i].length>120) readTime=6500;
+
+        i++;
+        setTimeout(showNext,readTime);
+
+      },600);
+    }
+
+    showNext();
+  },600);
+});
+</script>
+
+</body>
+</html>
